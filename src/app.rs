@@ -404,7 +404,10 @@ impl App {
         if crate::project::is_project(&file.name, &file.bytes) {
             match crate::project::from_json(&file.bytes) {
                 Ok(loaded) => {
+                    // Keep the user's theme; projects don't carry one.
+                    let theme = std::mem::take(&mut self.settings.theme);
                     self.settings = loaded.settings;
+                    self.settings.theme = theme;
                     self.pending_layouts = (loaded.films, loaded.screens);
                     self.trace = None;
                     self.source_svg = None;

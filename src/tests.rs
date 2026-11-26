@@ -826,3 +826,13 @@ fn themes_map_to_palettes() {
     let (_, light) = crate::theme::palette("does not exist");
     assert!(!light, "unknown names fall back to the default");
 }
+
+#[test]
+fn projects_do_not_store_the_theme() {
+    let doc = poster_like();
+    let mut s = Settings::default();
+    s.theme = "Monokai Terra".into();
+    let json = crate::project::to_json(&doc, &s, None, None, None).unwrap();
+    assert!(!json.contains("Monokai Terra"));
+    assert_eq!(Settings::default().theme, "Arc EolStorm");
+}

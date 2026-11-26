@@ -126,7 +126,12 @@ pub fn to_json(
                 hidden: l.hidden.clone(),
             })
             .collect(),
-        settings: settings.clone(),
+        settings: {
+            // The UI theme is a personal preference, not part of a project.
+            let mut s = settings.clone();
+            s.theme.clear();
+            s
+        },
         source,
         films,
         screens,

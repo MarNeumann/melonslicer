@@ -470,7 +470,7 @@ impl Default for Settings {
             multi_per_screen: false,
             marks_on_screen: true,
             raster_dpi: 300.0,
-            theme: "Solarized".into(),
+            theme: "Arc EolStorm".into(),
             piece_ticks: true,
             tick_gap: 2.0,
             tick_len: 4.0,
