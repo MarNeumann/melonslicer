@@ -6,11 +6,11 @@ melonslicer separates a design into its inks, lets you slice each ink into piece
 films, packs those pieces onto as few transparency sheets as possible and tells you how big you
 can print with the screens you have. It runs natively (macOS, Windows, Linux) and in the browser.
 
-[![CI](https://github.com/GITHUB_USER/melonslicer/actions/workflows/ci.yml/badge.svg)](https://github.com/GITHUB_USER/melonslicer/actions/workflows/ci.yml)
-[![Pages](https://github.com/GITHUB_USER/melonslicer/actions/workflows/pages.yml/badge.svg)](https://GITHUB_USER.github.io/melonslicer/)
+[![CI](https://github.com/MarNeumann/melonslicer/actions/workflows/ci.yml/badge.svg)](https://github.com/MarNeumann/melonslicer/actions/workflows/ci.yml)
+[![Pages](https://github.com/MarNeumann/melonslicer/actions/workflows/pages.yml/badge.svg)](https://MarNeumann.github.io/melonslicer/)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 
-**[▶ Open the web app](https://GITHUB_USER.github.io/melonslicer/)** — no install; files stay on your machine.
+**[▶ Open the web app](https://MarNeumann.github.io/melonslicer/)** — no install; files stay on your machine.
 
 ---
 
@@ -44,7 +44,7 @@ where a change happened, 65 colour themes, and a headless CLI.
 
 ### In the browser
 
-Open **[GITHUB_USER.github.io/melonslicer](https://GITHUB_USER.github.io/melonslicer/)**. The
+Open **[MarNeumann.github.io/melonslicer](https://MarNeumann.github.io/melonslicer/)**. The
 import page has three bundled examples (a sliced project, a 1900 poster scan and a small SVG).
 
 ### Native
@@ -52,7 +52,7 @@ import page has three bundled examples (a sliced project, a 1900 poster scan and
 Requires a recent stable [Rust](https://rustup.rs) toolchain.
 
 ```sh
-git clone https://github.com/GITHUB_USER/melonslicer.git
+git clone https://github.com/MarNeumann/melonslicer.git
 cd melonslicer
 cargo run --release                                   # opens the app
 cargo run --release -- assets/examples/moser-1900.png # opens a file directly

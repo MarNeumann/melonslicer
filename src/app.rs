@@ -880,6 +880,19 @@ impl App {
                         Vec2::new(w, r.height() - 12.0),
                     )
                 };
+                // Active tab: the whole button is tinted with the accent; the tint slides on switch.
+                let active_i = Page::ALL.iter().position(|p| *p == self.page).unwrap_or(0) as f32;
+                let x =
+                    ctx.animate_value_with_time(egui::Id::new("page_highlight"), active_i, 0.18);
+                let hl = slot(x);
+                ui.painter()
+                    .rect_filled(hl, 8.0, pal.primary.gamma_multiply(0.16));
+                ui.painter().rect_stroke(
+                    hl,
+                    8.0,
+                    Stroke::new(1.0, pal.primary.gamma_multiply(0.55)),
+                    egui::StrokeKind::Inside,
+                );
                 for (i, page) in Page::ALL.into_iter().enumerate() {
                     let enabled = page == Page::Import || self.doc.is_some();
                     let rect = slot(i as f32);
@@ -893,15 +906,9 @@ impl App {
                         },
                     );
                     let active = self.page == page;
-                    let fill = if active {
-                        pal.secondary
-                    } else if resp.hovered() && enabled {
-                        pal.accent
-                    } else {
-                        Color32::TRANSPARENT
-                    };
-                    let p = ui.painter();
-                    p.rect_filled(rect, 8.0, fill);
+                    if !active && resp.hovered() && enabled {
+                        ui.painter().rect_filled(rect, 8.0, pal.accent);
+                    }
                     let fg = if !enabled {
                         pal.muted_foreground.gamma_multiply(0.5)
                     } else if active {
@@ -909,12 +916,13 @@ impl App {
                     } else {
                         pal.muted_foreground
                     };
+                    let p = ui.painter();
                     p.text(
                         rect.center() - Vec2::new(0.0, 8.0),
                         egui::Align2::CENTER_CENTER,
                         format!("{}", i + 1),
                         egui::FontId::monospace(11.0),
-                        fg,
+                        if active { pal.primary } else { fg },
                     );
                     p.text(
                         rect.center() + Vec2::new(0.0, 8.0),
@@ -931,24 +939,6 @@ impl App {
                     }
                     resp.on_hover_text(page.hint());
                 }
-                // Indicator: a rounded accent bar with a soft glow that slides to the active tab.
-                let active_i = Page::ALL.iter().position(|p| *p == self.page).unwrap_or(0) as f32;
-                let x = ctx.animate_value_with_time(egui::Id::new("page_indicator"), active_i, 0.2);
-                let tab = slot(x);
-                let bar = egui::Rect::from_min_max(
-                    Pos2::new(tab.min.x + 6.0, tab.max.y - 4.0),
-                    Pos2::new(tab.max.x - 6.0, tab.max.y - 1.0),
-                );
-                let p = ui.painter();
-                p.add(
-                    egui::epaint::RectShape::filled(
-                        bar.expand2(Vec2::new(4.0, 1.5)),
-                        4.0,
-                        pal.primary.gamma_multiply(0.35),
-                    )
-                    .with_blur_width(8.0),
-                );
-                p.rect_filled(bar, 1.5, pal.primary);
             });
     }
 
