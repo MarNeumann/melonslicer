@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+  <!-- Sample three-colour design: cream badge, red melon slice, dark outline + text-like bars -->
+  <circle cx="300" cy="210" r="190" fill="#f2e3c6"/>
+  <path d="M120 200 A180 180 0 0 0 480 200 Z" fill="#2f7d4a"/>
+  <path d="M140 200 A160 160 0 0 0 460 200 Z" fill="#e63946"/>
+  <g fill="#1d1d1d">
+    <ellipse cx="230" cy="250" rx="7" ry="12"/>
+    <ellipse cx="300" cy="280" rx="7" ry="12"/>
+    <ellipse cx="370" cy="250" rx="7" ry="12"/>
+    <ellipse cx="265" cy="320" rx="7" ry="12"/>
+    <ellipse cx="335" cy="320" rx="7" ry="12"/>
+    <rect x="170" y="90" width="260" height="22" rx="11"/>
+    <rect x="215" y="128" width="170" height="14" rx="7"/>
+  </g>
+  <circle cx="300" cy="210" r="190" fill="none" stroke="#1d1d1d" stroke-width="10"/>
+</svg>

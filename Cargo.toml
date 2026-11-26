@@ -1,0 +1,56 @@
+[package]
+name = "melonslicer"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Prepare artwork for screen printing: vectorize, separate colours, slice, arrange films and screens."
+license = "GPL-3.0-or-later"
+repository = "https://github.com/MarNeumann/melonslicer"
+
+[dependencies]
+# UI — egui-shadcn 0.5 targets egui 0.33, so eframe is pinned to the matching release.
+eframe = { version = "0.33", default-features = false, features = ["default_fonts", "glow"] }
+egui = "0.33"
+egui-shadcn = "=0.5.0"
+
+# Geometry & import
+usvg = { version = "0.45", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp", "webp"] }
+visioncortex = "0.9"
+i_overlay = "9"
+lyon_tessellation = "1"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+log = "0.4"
+rfd = "0.15"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+env_logger = "0.11"
+pollster = "0.4"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url", "Storage"] }
+js-sys = "0.3"
+console_error_panic_hook = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+# Web build (GitHub Pages): small download.
+[profile.web-release]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
