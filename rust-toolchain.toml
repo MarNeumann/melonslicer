@@ -1,0 +1,5 @@
+# Same toolchain locally and in CI (newer clippy versions add lints; bump deliberately).
+[toolchain]
+channel = "1.89.0"
+components = ["clippy", "rustfmt"]
+targets = ["wasm32-unknown-unknown"]
