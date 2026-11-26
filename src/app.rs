@@ -36,12 +36,6 @@ const EXAMPLES: &[Example] = &[
         file: "moser-1900.png",
         bytes: include_bytes!("../assets/examples/moser-1900.png"),
     },
-    Example {
-        title: "Melon",
-        description: "Small SVG · 4 colours, ready to slice",
-        file: "melon-sample.svg",
-        bytes: include_bytes!("../assets/examples/melon-sample.svg"),
-    },
 ];
 
 /// Width of the cards floating over the canvas.

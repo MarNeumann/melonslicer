@@ -12,6 +12,12 @@ can print with the screens you have. It runs natively (macOS, Windows, Linux) an
 
 **[▶ Open the web app](https://MarNeumann.github.io/melonslicer/)** — no install; files stay on your machine.
 
+| Import & vectorize | Size against your screens |
+| --- | --- |
+| ![Vectorizing a 1900 poster scan into two inks](docs/screenshots/1-import.png) | ![Print size, screen and film limits](docs/screenshots/2-size.png) |
+| **Slice inks into pieces** | **Pack pieces onto films** |
+| ![Layer tree with pieces, slicing tools](docs/screenshots/3-slice.png) | ![Pieces packed onto three A4 films](docs/screenshots/4-films.png) |
+
 ---
 
 ## Why
@@ -45,7 +51,7 @@ where a change happened, 65 colour themes, and a headless CLI.
 ### In the browser
 
 Open **[MarNeumann.github.io/melonslicer](https://MarNeumann.github.io/melonslicer/)**. The
-import page has three bundled examples (a sliced project, a 1900 poster scan and a small SVG).
+import page has two bundled examples: a sliced two-ink project and a 1900 poster scan.
 
 ### Native
 
